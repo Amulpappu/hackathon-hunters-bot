@@ -107,7 +107,7 @@ From now on it runs by itself 3 times a day.
 ---
 
 ## How it behaves
-- **Max 15 posts per run**, so the first run doesn't flood the channel. The rest come in the next runs.
+- **Max 10 Tamil Nadu + 10 online posts per run**, so the first run doesn't flood the channels. The rest come in the next runs.
 - **No duplicates:** `posted.json` remembers what was posted. The bot updates it itself after every run.
 - **Closed registrations are skipped.**
 - **If a website changes** and stops working, the bot posts **once a day** in `#bot-alerts` saying
@@ -119,7 +119,7 @@ From now on it runs by itself 3 times a day.
 | Want to… | Change |
 |---|---|
 | Different times | `cron` line in `.github/workflows/hackathons.yml` (UTC = IST − 5:30) |
-| More/fewer posts per run | `MAX_POSTS_PER_RUN` in `bot.py` |
+| More/fewer posts per run | `MAX_TN_PER_RUN` and `MAX_ONLINE_PER_RUN` in `bot.py` |
 | Add a city or college | `TN_WORDS` list in `bot.py` |
 
 > GitHub pauses scheduled workflows in repos with **no activity for 60 days**. The bot's own

@@ -19,7 +19,8 @@ from bs4 import BeautifulSoup
 # ----------------------------------------------------------------- settings
 IST = timezone(timedelta(hours=5, minutes=30))
 STATE_FILE = os.path.join(os.path.dirname(__file__), "posted.json")
-MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "15"))  # avoid flooding
+MAX_TN_PER_RUN = int(os.getenv("MAX_TN_PER_RUN", "10"))          # avoid flooding
+MAX_ONLINE_PER_RUN = int(os.getenv("MAX_ONLINE_PER_RUN", "10"))  # each channel gets its own limit
 KEEP_DAYS = 150  # forget posted events after this many days
 
 # Secrets (set in GitHub -> Settings -> Secrets and variables -> Actions)
@@ -396,9 +397,10 @@ def main():
         titles_now.add(nt)
         new.append(e)
 
-    # Tamil Nadu first, then online
-    new.sort(key=lambda e: (not e["tn"], e["source"]))
-    new = new[:MAX_POSTS_PER_RUN]  # the rest are picked up next run
+    # each channel gets its own limit, so Tamil Nadu events can't use up all the slots;
+    # anything over the limit is posted in the next run
+    new = ([e for e in new if e["tn"]][:MAX_TN_PER_RUN]
+           + [e for e in new if not e["tn"]][:MAX_ONLINE_PER_RUN])
     log(f"new to post: {len(new)}")
 
     for e in new:
