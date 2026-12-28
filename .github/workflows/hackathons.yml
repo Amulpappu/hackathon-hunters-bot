@@ -1,0 +1,45 @@
+name: Post new hackathons
+
+on:
+  schedule:
+    # GitHub uses UTC. These are 8:00 AM, 2:00 PM and 8:00 PM IST.
+    - cron: "30 2,8,14 * * *"
+  workflow_dispatch:   # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write      # so the bot can save posted.json back to the repo
+
+concurrency:
+  group: hackathon-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Collect and post hackathons
+        env:
+          WEBHOOK_TN: ${{ secrets.WEBHOOK_TN }}
+          WEBHOOK_ONLINE: ${{ secrets.WEBHOOK_ONLINE }}
+          WEBHOOK_ALERTS: ${{ secrets.WEBHOOK_ALERTS }}
+          ROLE_TN: ${{ secrets.ROLE_TN }}
+          ROLE_ONLINE: ${{ secrets.ROLE_ONLINE }}
+        run: python bot.py
+
+      - name: Save what was posted
+        run: |
+          git config user.name "hackathon-bot"
+          git config user.email "hackathon-bot@users.noreply.github.com"
+          git add posted.json
+          git diff --cached --quiet || git commit -m "Update posted hackathons"
+          git push
