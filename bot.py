@@ -23,11 +23,11 @@ MAX_POSTS_PER_RUN = int(os.getenv("MAX_POSTS_PER_RUN", "15"))  # avoid flooding
 KEEP_DAYS = 150  # forget posted events after this many days
 
 # Secrets (set in GitHub -> Settings -> Secrets and variables -> Actions)
-WEBHOOK_TN = os.getenv("WEBHOOK_TN", "")          # #tn-hackathons channel
-WEBHOOK_ONLINE = os.getenv("WEBHOOK_ONLINE", "")  # #online-hackathons channel
-WEBHOOK_ALERTS = os.getenv("WEBHOOK_ALERTS", "")  # private #bot-alerts channel
-ROLE_TN = os.getenv("ROLE_TN", "")                # role ID to ping for TN events
-ROLE_ONLINE = os.getenv("ROLE_ONLINE", "")        # role ID to ping for online events
+WEBHOOK_TN = os.getenv("WEBHOOK_TN", "").strip()          # #tn-hackathons channel
+WEBHOOK_ONLINE = os.getenv("WEBHOOK_ONLINE", "").strip()  # #online-hackathons channel
+WEBHOOK_ALERTS = os.getenv("WEBHOOK_ALERTS", "").strip()  # private #bot-alerts channel
+ROLE_TN = os.getenv("ROLE_TN", "").strip()                # role ID to ping for TN events
+ROLE_ONLINE = os.getenv("ROLE_ONLINE", "").strip()        # role ID to ping for online events
 DRY_RUN = os.getenv("DRY_RUN", "") == "1"         # print instead of posting
 
 HEADERS = {
@@ -333,7 +333,13 @@ def send(webhook, embeds, role_id="", note=""):
         time.sleep(1.2)
 
 
+def redact(msg):
+    """Never show webhook URLs (they work like passwords) in logs or alerts."""
+    return re.sub(r"https://(?:\w+\.)?discord(?:app)?\.com/api/webhooks/\S+", "[webhook URL hidden]", str(msg))
+
+
 def alert(msg):
+    msg = redact(msg)
     log("ALERT:", msg)
     if WEBHOOK_ALERTS and not DRY_RUN:
         try:
@@ -411,7 +417,7 @@ def main():
         for e in new:
             state[e["id"]] = now + "|" + norm_title(e["title"])
     except Exception as ex:
-        problems.append(f"Posting to Discord failed: {ex}")
+        problems.append("Posting to Discord failed: " + redact(ex) + " (check the webhook secrets have no spaces or new lines)")
 
     # alert about each problem at most once a day, so the alerts channel isn't spammed
     today = datetime.now(IST).strftime("%Y-%m-%d")
