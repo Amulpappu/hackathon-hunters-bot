@@ -1,8 +1,11 @@
 {
  "_alert:2026-12-28:postingtodiscordfailed401clienterrorunau": "2026-12-28T15:00:59.276616+00:00",
+ "devfolio:curex-2k27": "2026-12-30T23:21:10.944768+00:00|curex2k27nationallevelhackathon",
  "devfolio:hack-with-gdg-s4": "2026-12-28T15:11:26.055001+00:00|hackwithgdgs4",
  "devfolio:hack2027": "2026-12-28T15:11:26.055001+00:00|hack2027",
  "devfolio:hackcelerate27": "2026-12-28T15:11:26.055001+00:00|hackcelerate27",
+ "devfolio:medtech-innovators-challenge": "2026-12-30T23:21:10.944768+00:00|medtechinnovatorschallenge",
+ "devfolio:skyvex": "2026-12-30T23:21:10.944768+00:00|skyvex27",
  "devfolio:startup-sengal-2026": "2026-12-28T15:11:26.055001+00:00|startupsengal2027",
  "devfolio:touch-some-grass": "2026-12-28T15:11:26.055001+00:00|touchsomegrass",
  "devfolio:uec-buildfest": "2026-12-30T13:14:41.268561+00:00|uecbuildfesthackathon2027",
@@ -35,6 +38,9 @@
  "devpost:32423": "2026-12-29T21:27:16.026730+00:00|learnarwithspecs",
  "knowafest:securathon26-hackathon": "2026-12-28T15:11:26.055001+00:00|securathon26hackathon",
  "knowafest:vertex-innovate-2027": "2026-12-28T15:11:26.055001+00:00|featured",
+ "unstop:1746142": "2026-12-30T23:21:10.944768+00:00|craftncodeharyana",
+ "unstop:1746232": "2026-12-30T23:21:10.944768+00:00|craftncodetelangana",
+ "unstop:1746234": "2026-12-30T23:21:10.944768+00:00|craftncodetamilnadu",
  "unstop:1801661": "2026-12-28T15:48:09.900943+00:00|synapseforge2026autonomousaicodesprint",
  "unstop:1831381": "2026-12-30T13:14:41.268561+00:00|craftncodeandhrapradesh",
  "unstop:1831390": "2026-12-30T13:14:41.268561+00:00|craftncodejharkhand",
@@ -56,6 +62,7 @@
  "unstop:1877958": "2026-12-29T15:36:08.323934+00:00|zeckathonmegahackathon2027wintogethired30lakhsworthofstipend",
  "unstop:1882198": "2026-12-28T15:11:26.055001+00:00|algo1524hoursdgchallengesoftwareedition",
  "unstop:1882204": "2026-12-28T15:11:26.055001+00:00|vertexinnovate2027",
+ "unstop:1882664": "2026-12-30T23:21:10.944768+00:00|androforge27",
  "unstop:1883068": "2026-12-29T15:36:08.323934+00:00|invertix27",
  "unstop:1883172": "2026-12-29T09:25:09.244743+00:00|dvpythondebuggingtest",
  "unstop:1883353": "2026-12-29T09:53:53.198984+00:00|sozo",
@@ -95,5 +102,6 @@
  "unstop:1901533": "2026-12-29T15:36:08.323934+00:00|buildwithaihackahton",
  "unstop:1901536": "2026-12-29T15:36:08.323934+00:00|codeclubonlineassessmentsyandty",
  "unstop:1901539": "2026-12-29T15:36:08.323934+00:00|prompttoprototypehackathon",
- "unstop:1902420": "2026-12-29T15:36:08.323934+00:00|skillinfopenchallenge2027"
+ "unstop:1902420": "2026-12-29T15:36:08.323934+00:00|skillinfopenchallenge2027",
+ "unstop:1902873": "2026-12-30T23:21:10.944768+00:00|grandhackathontechnovation2027"
 }
